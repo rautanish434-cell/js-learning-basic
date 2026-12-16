@@ -82,12 +82,25 @@ const marks = {
     mp: 60,
     java: 80
 };
-
-let highest = 0; 
+let highestSubject = "";
+let lowestSubject = "";
+let highest = "-Infinity"; 
+let lowest = "Infinity";
 for (const key in marks) {
     if (marks[key] > highest) {
         highest = marks[key];
+        highestSubject = key;
+    }
+
+    if(marks[key] < lowest) {
+        lowest = marks[key];
+        lowestSubject = key;
     }
 }
+console.log(`Highest Subject: ${highestSubject}`);
 
 console.log(`The highest marks is: ${highest}`);
+
+console.log(`Lowest Subject: ${lowestSubject}`);
+
+console.log(`The lowest marks is: ${lowest}`);
